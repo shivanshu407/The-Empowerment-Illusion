@@ -1,0 +1,4 @@
+﻿tweet_id,date,text,username,display_name,followers,retweet_count,like_count,reply_count,language
+1234567890,2022-12-15 10:30:00,Besharam Rang song is amazing! #BesharamRang,user1,User One,1000,10,100,5,en
+1234567891,2022-12-16 14:20:00,Loved the choreography in Besharam Rang,user2,User Two,2500,25,250,12,en
+1234567892,2023-01-10 09:15:00,Deepika looks stunning in Besharam Rang,user3,User Three,500,5,50,3,en

@@ -1,0 +1,21 @@
+Title,Category,Year,Country,Empowerment_Marketing,Box_Office_USD_Millions,Director,Director_Gender,Writer,Writer_Gender,Trailer_URL,Key_Clips_To_Analyze,Sanitized_Title
+Wonder Woman,Empowered_Female_Lead,2017,USA,High,821.8,Patty Jenkins,Female,Allan Heinberg,Male,https://www.youtube.com/watch?v=1Q8fG0TtVAY,"No Man's Land battle, Ares confrontation, Beach training",Wonder_Woman
+Mad Max Fury Road,Empowered_Female_Lead,2015,USA,High,378.9,George Miller,Male,George Miller,Male,https://www.youtube.com/watch?v=hEJnMQG9ev8,"Desert chase, Citadel escape, Final pursuit",Mad_Max_Fury_Road
+Atomic Blonde,Empowered_Female_Lead,2017,USA,Medium,100.0,David Leitch,Male,Kurt Johnstad,Male,https://www.youtube.com/watch?v=yIUube1pSC0,"Stairwell fight, Berlin extraction, Interrogation scene",Atomic_Blonde
+Captain Marvel,Empowered_Female_Lead,2019,USA,High,1128.3,Anna Boden,Female,Anna Boden,Female,https://www.youtube.com/watch?v=Z1BCujX3pw8,"Power awakening, Skrull battle, Supreme Intelligence confrontation",Captain_Marvel
+Tomb Raider,Empowered_Female_Lead,2018,USA,Medium,274.7,Roar Uthaug,Male,Geneva Robertson-Dworet,Female,https://www.youtube.com/watch?v=8ndhidEmUbI,"Island arrival, Tomb exploration, Villain confrontation",Tomb_Raider
+Kill Bill Vol 1,Empowered_Female_Lead,2003,USA,Medium,180.9,Quentin Tarantino,Male,Quentin Tarantino,Male,https://www.youtube.com/watch?v=7kSuas6mRpk,"House of Blue Leaves, O-Ren fight, Hospital scene",Kill_Bill_Vol_1
+Lucy,Empowered_Female_Lead,2014,USA,Medium,463.4,Luc Besson,Male,Luc Besson,Male,https://www.youtube.com/watch?v=MVt32qoyhi0,"Drug transformation, Gangster fight, Evolution scene",Lucy
+Mulan,Empowered_Female_Lead,2020,USA,High,69.9,Niki Caro,Female,Rick Jaffa,Male,https://www.youtube.com/watch?v=KK8FHdFluOQ,"Training montage, Avalanche battle, Villain confrontation",Mulan
+Ae Dil Hai Mushkil,Traditional_Female_Lead,2016,India,,112.5,Karan Johar,Male,Karan Johar,Male,https://www.youtube.com/watch?v=Z_PODraXg4E,"London romance, Vienna trip, Heartbreak finale",Ae_Dil_Hai_Mushkil
+Titanic,Traditional_Female_Lead,1997,USA,,2195.2,James Cameron,Male,James Cameron,Male,https://www.youtube.com/watch?v=kVrqfYjkTdQ,"First class dinner, Drawing scene, Sinking tragedy",Titanic
+Crazy Stupid Love,Traditional_Female_Lead,2011,USA,,142.9,Glenn Ficarra,Male,Dan Fogelman,Male,https://www.youtube.com/watch?v=8iCwtxJejik,"Makeover montage, Bar pickup, Grand gesture",Crazy_Stupid_Love
+La La Land,Traditional_Female_Lead,2016,USA,,448.9,Damien Chazelle,Male,Damien Chazelle,Male,https://www.youtube.com/watch?v=0pdqf4P9MB8,"Planetarium dance, Audition scene, Bittersweet ending",La_La_Land
+War,Male_Action_Hero,2019,India,,475.5,Siddharth Anand,Male,Siddharth Anand,Male,https://www.youtube.com/watch?v=tQ0mzXRk-oM,"Italy chase, Jet ski sequence, Climactic twist",War
+Pathaan,Male_Action_Hero,2023,India,,1056.0,Siddharth Anand,Male,Siddharth Anand,Male,https://www.youtube.com/watch?v=vqu4z34wENw,"Dubai chase, Train fight, Missile defusal",Pathaan
+John Wick,Male_Action_Hero,2014,USA,,86.0,Chad Stahelski,Male,Derek Kolstad,Male,https://www.youtube.com/watch?v=C0BMx-qxsP4,"Red Circle nightclub, Church fight, Final confrontation",John_Wick
+Die Hard,Male_Action_Hero,1988,USA,,141.6,John McTiernan,Male,Jeb Stuart,Male,https://www.youtube.com/watch?v=2TQ-pOvI6Xo,"Nakatomi lobby, Ventilation shaft, Rooftop explosion",Die_Hard
+Mission Impossible Fallout,Male_Action_Hero,2018,USA,,791.1,Christopher McQuarrie,Male,Christopher McQuarrie,Male,https://www.youtube.com/watch?v=wb49-oV0F78,"Helicopter chase, Bathroom fight, Halo jump",Mission_Impossible_Fallout
+Extraction,Male_Action_Hero,2020,USA,,99.0,Sam Hargrave,Male,Joe Russo,Male,https://www.youtube.com/watch?v=L6P3nI6VnlY,"11-minute one-take, Bridge escape, Final sacrifice",Extraction
+The Equalizer,Male_Action_Hero,2014,USA,,192.3,Antoine Fuqua,Male,Richard Wenk,Male,https://www.youtube.com/watch?v=VjctHUEmutw,"Hardware store finale, Restaurant fight, Home invasion",The_Equalizer
+John Wick Chapter 2,Male_Action_Hero,2017,USA,,171.5,Chad Stahelski,Male,Derek Kolstad,Male,https://www.youtube.com/watch?v=XGk2EfbD_Ps,"Rome catacombs, Mirror room, Continental fight",John_Wick_Chapter_2
