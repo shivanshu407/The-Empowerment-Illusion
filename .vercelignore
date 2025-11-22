@@ -1,23 +1,25 @@
 # Large media directories
-data/videos
-data/trailers
-data/film_clips
-analysis_frames
-analysis_frames_old
-saliency_maps
+data/videos/**
+data/trailers/**
+data/film_clips/**
+analysis_frames/**
+analysis_frames_old/**
+saliency_maps/**
 
 # Python
-__pycache__
+__pycache__/
 *.pyc
-.venv
-venv
-
-# Git
-.git
-
-# Unnecessary files for dashboard
-scripts
+.venv/
+venv/
 *.pdf
 *.mp4
 *.avi
 *.mov
+*.mkv
+
+# Git
+.git/
+
+# Unnecessary files for dashboard
+scripts/
+
