@@ -16,10 +16,14 @@ def load_data():
     # Load Choli Data
     try:
         choli_df = pd.read_csv(CHOLI_CSV_PATH)
+        # Normalize column names
+        choli_df.rename(columns={'sentiment': 'Sentiment', 'themes': 'Themes', 'text': 'Comment'}, inplace=True)
         choli_df['Source'] = 'Choli Ke Peeche (1993)'
         # Ensure Timestamp is datetime
         if 'Timestamp' in choli_df.columns:
              choli_df['Date'] = pd.to_datetime(choli_df['Timestamp'], unit='s')
+        elif 'published' in choli_df.columns:
+             choli_df['Date'] = pd.to_datetime(choli_df['published'], unit='s')
     except Exception as e:
         st.error(f"Error loading Choli data: {e}")
         choli_df = pd.DataFrame()
@@ -27,6 +31,8 @@ def load_data():
     # Load Besharam Data
     try:
         besharam_df = pd.read_csv(BESHARAM_CSV_PATH)
+        # Normalize column names
+        besharam_df.rename(columns={'sentiment': 'Sentiment', 'themes': 'Themes'}, inplace=True)
         besharam_df['Source'] = 'Besharam Rang (2022)'
         # Ensure Timestamp is datetime
         if 'Timestamp' in besharam_df.columns:

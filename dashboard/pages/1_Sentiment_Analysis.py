@@ -10,7 +10,52 @@ st.title("📊 Sentiment Analysis")
 # Load Data
 choli_df, besharam_df = load_data()
 
-tab1, tab2 = st.tabs(["Besharam Rang (2022)", "Choli Ke Peeche (1993)"])
+# Load Aggregated Data
+try:
+    aggregated_df = pd.read_csv('data/item_songs_scored.csv')
+except:
+    aggregated_df = pd.DataFrame()
+
+tab1, tab2, tab3 = st.tabs(["All Songs Overview", "Besharam Rang (2022)", "Choli Ke Peeche (1993)"])
+
+with tab1:
+    st.header("Sentiment & Gaze Analysis: All Songs")
+    if not aggregated_df.empty:
+        # Sort by Gaze Score
+        aggregated_df = aggregated_df.sort_values('Gaze_Score', ascending=False)
+        
+        # Bar Chart: Gaze Score
+        fig_all = px.bar(
+            aggregated_df, 
+            x='Song_Title', 
+            y='Gaze_Score',
+            title='Audience Objectification (Gaze Score) Across All Songs',
+            color='Gaze_Score',
+            color_continuous_scale='Reds',
+            labels={'Gaze_Score': 'Gaze Score (Higher = More Objectifying)'}
+        )
+        st.plotly_chart(fig_all, use_container_width=True)
+        
+        st.markdown("### Comment Sentiment Breakdown")
+        
+        # Scatter Plot: Objectification vs Appreciation
+        fig_scatter = px.scatter(
+            aggregated_df,
+            x='Objectification_Pct',
+            y='Aesthetic_Appreciation_Pct',
+            size='Total_Comments',
+            hover_name='Song_Title',
+            color='Gaze_Score',
+            title='Objectification vs. Appreciation %',
+            labels={
+                'Objectification_Pct': '% Objectifying Comments',
+                'Aesthetic_Appreciation_Pct': '% Appreciative Comments'
+            }
+        )
+        st.plotly_chart(fig_scatter, use_container_width=True)
+        
+    else:
+        st.warning("Aggregated data not found (data/item_songs_scored.csv)")
 
 with tab1:
     st.header("Besharam Rang Sentiment")

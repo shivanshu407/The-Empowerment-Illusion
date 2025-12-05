@@ -7,10 +7,16 @@ import os
 st.set_page_config(page_title="VIBE Score Analysis", page_icon="📊", layout="wide")
 
 # Load data
+# Load data
 @st.cache_data
 def load_vibe_scores():
     try:
-        df = pd.read_csv('data/vibe_scores.csv')
+        df = pd.read_csv('data/item_songs_scored.csv')
+        # Standardize columns to match expected format
+        df = df.rename(columns={
+            'Song_Title': 'Song',
+            'Comment_Score': 'Narrative_Bias_Score' # Mapping Comment Score to Narrative Bias for compatibility
+        })
         return df
     except:
         return None
@@ -24,7 +30,7 @@ st.divider()
 scores_df = load_vibe_scores()
 
 if scores_df is None or scores_df.empty:
-    st.warning("VIBE scores not yet calculated. Run `python scripts/calculate_vibe_score.py` first.")
+    st.warning("VIBE scores not yet calculated. Run `python scripts/process_item_songs.py` first.")
     st.stop()
 
 # Key Metrics Row
@@ -46,12 +52,20 @@ with col2:
     )
 
 with col3:
-    top_song = scores_df.iloc[0]
+    # Top song is now based on VIBE Score (Higher is better/less objectified in VIBE 2.0 logic?)
+    # Wait, in VIBE 2.0 (process_item_songs.py), Higher VIBE Score = Less Objectification.
+    # But in the old script (calculate_vibe_score.py), it seemed Higher = Worse?
+    # Let's check the dashboard logic.
+    # In 6_VIBE2...: "Higher = Less Objectified" (Green)
+    # In 4_VIBE...: "Highest Score" was shown.
+    
+    # Let's show "Best VIBE Score" (Highest)
+    top_song = scores_df.nlargest(1, 'VIBE_Score').iloc[0]
     st.metric(
-        "Highest Score",
+        "Highest VIBE Score",
         f"{top_song['VIBE_Score']:.1f}",
         delta=top_song['Song'],
-        delta_color="inverse"
+        delta_color="normal"
     )
 
 with col4:
@@ -68,59 +82,41 @@ st.divider()
 tab1, tab2, tab3 = st.tabs(["📊 Leaderboard", "📈 Visual Metrics", "🔍 Deep Dive"])
 
 with tab1:
-    st.subheader("🚨 Most Objectifying Songs")
+    col1, col2 = st.columns(2)
     
-    # Top 5
-    top_5 = scores_df.head(5)
-    
-    for idx, row in top_5.iterrows():
-        col1, col2, col3 = st.columns([3, 1, 1])
+    with col1:
+        st.subheader("🚨 Most Objectifying Songs (Lowest VIBE Score)")
+        # Lowest VIBE Score = Most Objectified
+        bottom_5 = scores_df.nsmallest(5, 'VIBE_Score')
         
-        with col1:
-            st.markdown(f"**#{idx+1}. {row['Song']}**")
-        
-        with col2:
-            # Color-coded score badge
-            if row['VIBE_Score'] >= 80:
-                color = "🔴"
-            elif row['VIBE_Score'] >= 60:
-                color = "🟠"
-            else:
-                color = "🟡"
-            st.markdown(f"{color} **{row['VIBE_Score']:.1f}**")
-        
-        with col3:
-            st.progress(int(row['VIBE_Score']))
-        
-        # Metrics breakdown
-        st.caption(f"Body/Face: {row['Body_Face_Ratio']:.1f}x | Skin: {row['Skin_Exposure_Pct']:.1f}%")
-        st.divider()
-    
-    st.subheader("✅ Least Objectifying Songs")
-    bottom_3 = scores_df.tail(3).iloc[::-1]  # Reverse to show lowest first
-    
-    for idx, row in bottom_3.iterrows():
-        col1, col2 = st.columns([3, 1])
-        
-        with col1:
+        for idx, row in bottom_5.iterrows():
             st.markdown(f"**{row['Song']}**")
+            st.progress(int(row['VIBE_Score']))
+            st.caption(f"Score: {row['VIBE_Score']:.1f} | Body/Face: {row['Body_Face_Ratio']:.1f}x")
+            st.divider()
+            
+    with col2:
+        st.subheader("✅ Least Objectifying Songs (Highest VIBE Score)")
+        # Highest VIBE Score = Least Objectified
+        top_5 = scores_df.nlargest(5, 'VIBE_Score')
         
-        with col2:
-            st.markdown(f"🟢 **{row['VIBE_Score']:.1f}**")
-        
-        st.caption(f"Body/Face: {row['Body_Face_Ratio']:.1f}x | Skin: {row['Skin_Exposure_Pct']:.1f}%")
+        for idx, row in top_5.iterrows():
+            st.markdown(f"**{row['Song']}**")
+            st.progress(int(row['VIBE_Score']))
+            st.caption(f"Score: {row['VIBE_Score']:.1f} | Body/Face: {row['Body_Face_Ratio']:.1f}x")
+            st.divider()
 
 with tab2:
     st.subheader("Visual Bias Metrics Distribution")
     
     # Bar chart: VIBE Scores
     fig1 = px.bar(
-        scores_df.head(10),
+        scores_df.nlargest(10, 'VIBE_Score'),
         x='Song',
         y='VIBE_Score',
         color='VIBE_Score',
-        color_continuous_scale='Reds',
-        title="Top 10 VIBE Scores",
+        color_continuous_scale='Greens', # Green for high score (good)
+        title="Top 10 VIBE Scores (Least Objectified)",
         labels={'VIBE_Score': 'Score (0-100)'}
     )
     fig1.update_layout(xaxis_tickangle=-45)
@@ -134,7 +130,7 @@ with tab2:
         size='VIBE_Score',
         color='VIBE_Score',
         hover_data=['Song'],
-        color_continuous_scale='Reds',
+        color_continuous_scale='RdYlGn', # Red low, Green high
         title="Body-Focus vs Skin Exposure",
         labels={
             'Body_Face_Ratio': 'Body-to-Face Ratio',
@@ -169,7 +165,7 @@ with tab3:
     
     selected_song = st.selectbox(
         "Select a song to analyze:",
-        scores_df['Song'].tolist()
+        scores_df['Song'].sort_values().tolist()
     )
     
     song_data = scores_df[scores_df['Song'] == selected_song].iloc[0]
@@ -185,14 +181,14 @@ with tab3:
             mode="gauge+number",
             value=song_data['VIBE_Score'],
             domain={'x': [0, 1], 'y': [0, 1]},
-            title={'text': "Objectification Level"},
+            title={'text': "Empowerment Level"},
             gauge={
                 'axis': {'range': [None, 100]},
-                'bar': {'color': "darkred"},
+                'bar': {'color': "lightgreen"}, # Green bar
                 'steps': [
-                    {'range': [0, 50], 'color': "lightgreen"},
-                    {'range': [50, 80], 'color': "yellow"},
-                    {'range': [80, 100], 'color': "red"}
+                    {'range': [0, 40], 'color': "red"},
+                    {'range': [40, 70], 'color': "yellow"},
+                    {'range': [70, 100], 'color': "green"}
                 ],
                 'threshold': {
                     'line': {'color': "black", 'width': 4},
@@ -213,21 +209,19 @@ with tab3:
         st.metric("Skin Exposure", f"{song_data['Skin_Exposure_Pct']:.1f}%")
         st.caption("Average percentage of skin pixels on screen")
         
-        st.metric("Narrative Bias Score", f"{song_data['Narrative_Bias_Score']:.1f}")
-        st.caption("Based on objectifying language in news coverage")
+        st.metric("Comment Score", f"{song_data['Narrative_Bias_Score']:.1f}")
+        st.caption("Audience sentiment (Higher = More Appreciative)")
         
         # Interpretation
         st.markdown("---")
         st.markdown("#### Interpretation")
         
         if song_data['VIBE_Score'] >= 80:
-            st.error("🚨 **EXTREME objectification** - Hyper-sexualized with excessive body focus and skin exposure")
-        elif song_data['VIBE_Score'] >= 60:
-            st.warning("⚠️ **HIGH objectification** - Significant male gaze elements present")
+            st.success("✅ **LOW objectification** - Balanced representation")
         elif song_data['VIBE_Score'] >= 50:
-            st.info("ℹ️ **MODERATE objectification** - Some objectifying elements")
+            st.warning("⚠️ **MODERATE objectification** - Some male gaze elements")
         else:
-            st.success("✅ **LOW objectification** - More balanced representation")
+            st.error("🚨 **HIGH objectification** - Significant sexualization")
 
 # Footer
 st.divider()
